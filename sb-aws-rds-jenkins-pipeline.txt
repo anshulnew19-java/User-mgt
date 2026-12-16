@@ -1,0 +1,24 @@
+pipeline { 
+agent any
+
+tools {
+    maven 'MAVEN'
+    jdk 'JDK21'
+}
+
+stages {
+    stage('Git Clone') {
+        steps {
+            git(
+                branch: 'main',
+                url: 'https://github.com/anshulnew19-java/User-mgt.git'
+            )
+        }
+    }
+    stage('Maven Build') {
+        steps {
+            sh 'mvn clean package'
+          }
+        }        
+    }
+}
